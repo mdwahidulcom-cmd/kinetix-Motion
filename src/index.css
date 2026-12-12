@@ -1,0 +1,104 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "DM Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+@layer base {
+  html,
+  body,
+  #root {
+    height: 100%;
+    font-family: var(--font-sans);
+    background-color: #0d111a;
+    color: #e2e8f0;
+  }
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+.studio-grid-bg {
+  background: radial-gradient(circle at 50% 42%, #131c2e 0%, #0d1320 58%, #090d16 100%);
+}
+
+input[type='number']::-webkit-inner-spin-button,
+input[type='number']::-webkit-outer-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+input[type='number'] {
+  -moz-appearance: textfield;
+}
+
+/* Custom studio scrollbars */
+::-webkit-scrollbar {
+  width: 5px;
+  height: 5px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(100, 116, 139, 0.3);
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(148, 163, 184, 0.5);
+}
+
+/* Motion Card Hover Effects (Previewable on stage and exported in HTML) */
+.kinetix-hover-lift {
+  transition: box-shadow 220ms cubic-bezier(0.16, 1, 0.3, 1), translate 220ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+.kinetix-hover-lift:hover {
+  translate: 0 -6px;
+  box-shadow: 0 28px 65px -14px rgba(59, 130, 246, 0.35);
+}
+
+.kinetix-hover-tilt {
+  transition: transform 240ms cubic-bezier(0.16, 1, 0.3, 1), box-shadow 240ms ease;
+}
+.kinetix-hover-tilt:hover {
+  box-shadow: 0 24px 55px -12px rgba(56, 189, 248, 0.28);
+}
+
+.kinetix-hover-scale {
+  transition: scale 200ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+.kinetix-hover-scale:hover {
+  scale: 1.05;
+}
+
+.kinetix-hover-border {
+  transition: border-color 200ms ease, box-shadow 200ms ease;
+}
+.kinetix-hover-border:hover {
+  border-color: rgba(59, 130, 246, 0.85) !important;
+  box-shadow: 0 0 28px -8px rgba(59, 130, 246, 0.4);
+}
+
+.kinetix-hover-shimmer {
+  position: relative;
+  overflow: hidden;
+}
+.kinetix-hover-shimmer::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    110deg,
+    transparent 28%,
+    rgba(255, 255, 255, 0.14) 50%,
+    transparent 72%
+  );
+  transform: translateX(-110%);
+  transition: transform 650ms cubic-bezier(0.16, 1, 0.3, 1);
+  pointer-events: none;
+}
+.kinetix-hover-shimmer:hover::after {
+  transform: translateX(110%);
+}

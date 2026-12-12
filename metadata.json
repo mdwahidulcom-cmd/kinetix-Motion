@@ -1,0 +1,6 @@
+{
+  "name": "Kinetix Motion Studio",
+  "description": "Design-first AI motion graphics platform that converts voice and video into editable HTML, CSS, and Tailwind motion compositions with keyframe timelines and Bezier interpolation graphs.",
+  "requestFramePermissions": ["microphone"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
